@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Mahmoudi — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--brand:#2c3e50;--accent:#e67e22;--muted:#777;--bg:#f5f5f5}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Roboto, sans-serif}
+    body{background:var(--bg);color:#222;line-height:1.4}
+    a {color:inherit}
+    /* skip link */
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{position:static;width:auto;height:auto;padding:10px 15px;background:#000;color:#fff;border-radius:4px;margin:8px}
+
+    header{background:var(--brand);color:#fff;padding:18px 20px}
+    .header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;flex-direction:column}
+    .brand h1{font-size:1.4rem}
+    .brand p{opacity:.95}
+
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:white;text-decoration:none;font-weight:700}
+    .nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.12);color:white;padding:8px;border-radius:6px}
+
+    main{max-width:1200px;margin:0 auto;padding:28px 16px}
+    section{padding:30px 0}
+    h2{text-align:center;margin-bottom:18px;color:var(--brand)}
+
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .project-card{background:#fff;padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(20,20,20,.06);display:flex;flex-direction:column}
+    .project-card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .project-card h3{margin-top:12px;color:var(--brand);font-size:1.05rem}
+    .project-card p{margin-top:8px;color:var(--muted);font-size:.95rem}
+    .card-actions{margin-top:auto;display:flex;gap:8px;justify-content:flex-end}
+    .btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-secondary{background:#ecf0f1;color:var(--brand)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .skill{background:#3498db;color:#fff;padding:8px 14px;border-radius:20px;font-weight:700}
+
+    .contact-form{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+    input,textarea{padding:10px;border-radius:6px;border:1px solid #d0d0d0;width:100%;font-size:1rem}
+    .contact-form button{background:#27ae60;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:700}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:20px}
+    .modal[aria-hidden="false"]{display:flex}
+    .modal-panel{background:#fff;padding:18px;border-radius:10px;max-width:720px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+    footer{padding:18px 16px;text-align:center;color:var(--muted)}
+
+    @media (max-width:720px){
+      .header-inner{flex-direction:row;align-items:center}
+      .nav-toggle{display:inline-block}
+      nav{position:absolute;top:64px;left:0;right:0;background:var(--brand);flex-direction:column;padding:12px;display:none}
+      nav[aria-hidden="false"]{display:flex}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Mohamed Mahmoudi</h1>
+        <p>Freelance Developer & AI Enthusiast</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
+        <nav id="siteNav" aria-hidden="true">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="intro">
+      <h2>Hello — I'm Mohamed Mahmoudi</h2>
+      <p>
+        Mohamed Mahmoudi – Freelance Developer & Python Enthusiast
+      </p>
+      <p>
+        Hello, I’m Mohamed Mahmoudi, a passionate software developer specializing in Python and application development. I have extensive experience in creating interactive projects, tools, and applications that are efficient, user-friendly, and tailored to client needs.
+      </p>
+      <p>
+        I take pride in delivering clean, maintainable code and designing solutions that provide excellent user experiences. I pay great attention to detail and strive to implement the best practices in every project I work on.
+      </p>
+      <p>
+        If you’re looking for a reliable and skilled developer to bring your project to life, I’m here to help. Let’s build something amazing together!
+      </p>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects" id="projects-container" aria-live="polite">
+        <!-- Projects inserted here -->
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <button class="btn btn-primary" id="openAdd">Add Project</button>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills" aria-label="List of skills">
+        <div class="skill">Python</div>
+        <div class="skill">AI & Machine Learning</div>
+        <div class="skill">CT Scan Analysis</div>
+        <div class="skill">Web Development</div>
+        <div class="skill">Data Analysis</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <p>Email: <a href="mailto:mohamed.mahmoudi.habib@gmail.com"><code>mohamed.mahmoudi.habib@gmail.com</code></a></p>
+      <p>Phone: <a href="tel:0795332542">0795332542</a></p>
+
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+        <input type="email" id="email" name="email" placeholder="Your Email" required>
+        <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="contactMessage" style="text-align:center;color:var(--muted);margin-top:10px" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <small>© <span id="year"></span> Mohamed Mahmoudi — Built with care</small>
+  </footer>
+
+  <!-- Modal for add/edit/view project -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <h3 id="modalTitle">Add Project</h3>
+      <form id="projectForm">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input type="text" id="projTitle" placeholder="Project Title" required>
+          <input type="text" id="projImage" placeholder="Image URL (optional)">
+          <textarea id="projDesc" rows="4" placeholder="Project description" required></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <button type="button" id="cancelModal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // initial data
+    const defaultProjects = [
+      {id:cryptoRandomId(),title:'Calculator',description:'Python Calculator Project',img:'https://cdn.leonardo.ai/users/e1252c65-7742-4a73-bdae-57358364e764/generations/2fd23e63-11b5-4875-99b7-7d74c776a121/segments/3:4:1/Lucid_Origin_Design_a_highly_detailed_calculator_image_with_a__2.jpg'},
+      {id:cryptoRandomId(),title:'Yes/No Game',description:'Interactive Yes/No Game',img:'https://cdn.leonardo.ai/users/e1252c65-7742-4a73-bdae-57358364e764/generations/a87aa53a-8642-420f-99ec-bcdbde3b7afe/segments/2:4:1/Lucid_Origin_Design_a_visually_appealing_yes_or_no_game_interf_1.jpg'}
+    ];
+
+    function cryptoRandomId(){return Math.random().toString(36).slice(2,9)}
+
+    // elements
+    const projectsContainer = document.getElementById('projects-container');
+    const openAdd = document.getElementById('openAdd');
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const projectForm = document.getElementById('projectForm');
+    const projTitle = document.getElementById('projTitle');
+    const projImage = document.getElementById('projImage');
+    const projDesc = document.getElementById('projDesc');
+    const cancelModal = document.getElementById('cancelModal');
+    const contactForm = document.getElementById('contactForm');
+    const contactMessage = document.getElementById('contactMessage');
+    const yearEl = document.getElementById('year');
+
+    yearEl.textContent = new Date().getFullYear();
+
+    // nav toggle for small screens
+    const navToggle = document.getElementById('navToggle');
+    const siteNav = document.getElementById('siteNav');
+    navToggle.addEventListener('click', ()=>{
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      siteNav.setAttribute('aria-hidden', String(expanded));
+    });
+
+    // storage helpers
+    function loadProjects(){
+      try{
+        const raw = localStorage.getItem('mm_projects');
+        return raw ? JSON.parse(raw) : defaultProjects.slice();
+      }catch(e){return defaultProjects.slice()}
+    }
+    function saveProjects(list){localStorage.setItem('mm_projects',JSON.stringify(list))}
+
+    // state
+    let projects = loadProjects();
+
+    function displayProjects(){
+      projectsContainer.innerHTML = '';
+      if(!projects.length){projectsContainer.innerHTML = '<p style="text-align:center;color:var(--muted)">No projects yet.</p>';return}
+      projects.forEach(proj => {
+        const card = document.createElement('article');
+        card.className = 'project-card';
+        card.innerHTML = `
+          <img src="${proj.img||'https://via.placeholder.com/600x400?text=Project'}" alt="${escapeHtml(proj.title)} image">
+          <h3>${escapeHtml(proj.title)}</h3>
+          <p>${escapeHtml(proj.description)}</p>
+          <div class="card-actions">
+            <button class="btn btn-secondary" data-action="view" data-id="${proj.id}">View</button>
+            <button class="btn btn-secondary" data-action="edit" data-id="${proj.id}">Edit</button>
+            <button class="btn btn-secondary" data-action="delete" data-id="${proj.id}">Delete</button>
+          </div>`;
+        projectsContainer.appendChild(card);
+      });
+    }
+
+    function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+    // modal control
+    let editingId = null;
+    function openModal(mode='add', proj=null){
+      modalTitle.textContent = mode === 'add' ? 'Add Project' : mode === 'edit' ? 'Edit Project' : 'Project';
+      modal.setAttribute('aria-hidden','false');
+      modal.querySelector('.modal-panel').focus();
+      if(mode === 'edit' && proj){editingId = proj.id; projTitle.value = proj.title; projImage.value = proj.img || ''; projDesc.value = proj.description}
+      if(mode === 'add'){editingId = null; projTitle.value='';projImage.value='';projDesc.value=''}
+    }
+    function closeModal(){modal.setAttribute('aria-hidden','true'); editingId = null}
+
+    openAdd.addEventListener('click', ()=>openModal('add'));
+    cancelModal.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal() });
+
+    projectForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const title = projTitle.value.trim();
+      const desc = projDesc.value.trim();
+      const img = projImage.value.trim() || 'https://via.placeholder.com/600x400?text=New+Project';
+      if(!title||!desc){alert('Title and description required');return}
+      if(editingId){
+        projects = projects.map(p => p.id === editingId ? {...p,title,description:desc,img} : p);
+      } else {
+        projects.push({id:cryptoRandomId(),title,description:desc,img});
+      }
+      saveProjects(projects);
+      displayProjects();
+      closeModal();
+    });
+
+    // card actions: view/edit/delete
+    projectsContainer.addEventListener('click',(e)=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const action = btn.getAttribute('data-action'); const id = btn.getAttribute('data-id');
+      const project = projects.find(p=>p.id===id);
+      if(action==='view'){ alert(project.title + '\n\n' + project.description) }
+      if(action==='edit'){ openModal('edit', project) }
+      if(action==='delete'){ if(confirm('Delete this project?')){ projects = projects.filter(p=>p.id!==id); saveProjects(projects); displayProjects(); } }
+    });
+
+    // simple contact handler (client-side): validate and show message
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ contactMessage.textContent = 'Please fill all fields.'; return }
+      contactMessage.textContent = 'Thanks — your message was received (client-only demo).';
+      contactForm.reset();
+      setTimeout(()=>contactMessage.textContent = '',5000);
+    });
+
+    // initial render
+    displayProjects();
+
+    // small helper: allow keyboard escape to close modal
+    document.addEventListener('keydown',(e)=>{
+      if(e.key === 'Escape'){
+        if(modal.getAttribute('aria-hidden') === 'false') closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
